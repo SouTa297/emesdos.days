@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invitație Valentine's Day</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #ffebee;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+        .container {
+            text-align: center;
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            color: #e91e63;
+        }
+        button {
+            padding: 10px 20px;
+            margin: 10px;
+            font-size: 16px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        #yesBtn {
+            background-color: #4caf50;
+            color: white;
+        }
+        #noBtn {
+            background-color: #f44336;
+            color: white;
+        }
+        .celebration {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            display: none;
+        }
+        .gif {
+            position: absolute;
+            width: 150px;
+            height: auto;
+            animation: float 5s linear infinite;
+        }
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+        }
+        .message {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 24px;
+            color: #e91e63;
+            text-align: center;
+            z-index: 10;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Vrei să fii valentina mea pentru Valentine's Day? 💕</h1>
+        <button id="yesBtn">Da</button>
+        <button id="noBtn">Nu</button>
+    </div>
+    <div class="celebration" id="celebration"></div>
+    <div class="message" id="message">Aștept să-mi dai emesdos 💌</div>
+
+    <script>
+        let yesBtn = document.getElementById('yesBtn');
+        let noBtn = document.getElementById('noBtn');
+        let celebration = document.getElementById('celebration');
+        let message = document.getElementById('message');
+        let scale = 1;
+
+        const gifUrls = [
+            'https://media.tenor.com/DUWDTiOJmHkAAAAe/moti-hearts.png',
+            'https://greetingseveryday.com/wp-content/uploads/2017/01/14th-Feb-Valentine-Day-2017-GIF-For-Girlfriend-Boyfriend.gif',
+            'https://i.chzbgr.com/thumb800/39188485/h3968C882/memes-thumbnail-includes-one-meme-including-hey-valentine-you-can-mark-my-territory-anytime-to-from',
+            'https://thumbs.dreamstime.com/b/celebrating-valentines-day-style-funny-aussie-dogs-gathered-white-background-red-hearts-flaunting-playful-exuberance-373375015.jpg?w=992'
+        ];
+
+        noBtn.addEventListener('click', function() {
+            scale += 0.5;
+            yesBtn.style.transform = `scale(${scale})`;
+        });
+
+        yesBtn.addEventListener('click', function() {
+            document.querySelector('.container').style.display = 'none';
+            celebration.style.display = 'block';
+            message.style.display = 'block';
+            createGifs();
+        });
+
+        function createGifs() {
+            for (let i = 0; i < 30; i++) {  // Creează 30 de GIF-uri care plutesc
+                let gif = document.createElement('img');
+                gif.classList.add('gif');
+                gif.src = gifUrls[Math.floor(Math.random() * gifUrls.length)];  // Alege random un GIF
+                gif.style.left = `${Math.random() * 100}vw`;
+                gif.style.animationDuration = `${Math.random() * 3 + 4}s`;  // Durată random între 4-7s
+                gif.style.animationDelay = `${Math.random() * 2}s`;  // Delay random
+                celebration.appendChild(gif);
+                
+                // Șterge după animație
+                setTimeout(() => gif.remove(), parseFloat(gif.style.animationDuration) * 1000 + 2000);
+            }
+            
+            // Repetă crearea de GIF-uri la intervale
+            setInterval(createGifs, 5000);  // Fiecare 5 secunde, mai adaugă
+        }
+    </script>
+</body>
+</html>
